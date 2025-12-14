@@ -1,0 +1,236 @@
+<?php
+session_start();
+?>
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Identyfikacja uszkodzeń</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            width: 210mm;
+            height: 297mm;
+            margin: 0 auto;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .main-page {
+            width: 190mm;
+            height: 290mm;
+            border: 1px solid #000;
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 5mm;
+            position: relative;
+            left: 10mm; /* przesunięcie w lewo */
+        }
+
+        header {
+            height: 25mm;
+            margin-bottom: 5mm;
+            padding: 5px 0;
+        }
+
+        #logo {
+            width: 76px;
+            height: 94px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 5mm;
+        }
+
+        footer {
+            height: 5mm;
+            position: absolute;
+            bottom: 2mm;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #size-inputs {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-page">
+        <header>
+            <div class="company-info">
+                <p><strong>Firma:</strong> BIELTEC Dominik Kasprzyk</p>
+                <p><strong>Adres:</strong> [Adres firmy]</p>
+                <p><strong>Telefon:</strong> [Numer telefonu]</p>
+            </div>
+
+            <div class="contact-info">
+                <p><strong>Strona www:</strong> [Adres strony internetowej]</p>
+                <p><strong>Nr konta bankowego:</strong> [Numer konta]</p>
+                <p><strong>NIP:</strong> [Numer NIP]</p>
+            </div>
+
+            <img src="images/logo.png" alt="Logo firmy" id="logo">
+        </header>
+
+        <main>
+            <h3>Identyfikacja uszkodzeń</h3>
+            <form id="damage-form">
+                <label for="rack-location">Lokalizacja uszkodzenia:</label>
+                <input type="text" id="rack-location" name="rack-location" required>
+
+                <label for="producer">Producent:</label>
+                <select id="producer" name="producer" required>
+                    <option value="" disabled selected>Wybierz producenta</option>
+                    <option value="MAGO">MAGO</option>
+                    <option value="PROMAG">PROMAG</option>
+                    <option value="JUNGHEINRICH">JUNGHEINRICH</option>
+                    <option value="MCT">MCT</option>
+                    <option value="MGL">MGL</option>
+                    <option value="STOW">STOW</option>
+                    <option value="Inne">Inne</option>
+                </select>
+
+                <label for="damage-element">Uszkodzony element:</label>
+                <select id="damage-element" name="damage-element" required onchange="toggleSizeInputs()">
+                    <option value="" disabled selected>Wybierz element</option>
+                    <option value="Słup-przód">Słup-przód</option>
+                    <option value="Słup-tył">Słup-tył</option>
+                    <option value="Trawers">Trawers</option>
+                    <option value="Diagonal">Diagonal</option>
+                    <option value="Horyzontal">Horyzontal</option>
+                    <option value="Tablica informacyjna">Tablica informacyjna</option>
+                    <option value="Kotwy">Kotwy</option>
+                    <option value="Oświetlenie">Oświetlenie</option>
+                    <option value="Posadzka">Posadzka</option>
+                    <option value="Inne">Inne</option>
+                </select>
+
+                <div id="size-inputs">
+                    <label for="size-a">Wartość A [mm]:</label>
+                    <input type="number" id="size-a" name="size-a">
+                    <label for="size-b">Wartość B [mm]:</label>
+                    <input type="number" id="size-b" name="size-b">
+                </div>
+
+                <label for="damage-description">Opis uszkodzenia:</label>
+                <textarea id="damage-description" name="damage-description" rows="4" required></textarea>
+
+                <label for="risk-level">Stopień ryzyka:</label>
+                <select id="risk-level" name="risk-level" required>
+                    <option value="" disabled selected>Wybierz</option>
+                    <option value="zielony">KOLOR ZIELONY</option>
+                    <option value="pomaranczowy">KOLOR POMARAŃCZOWY</option>
+                    <option value="czerwony">KOLOR CZERWONY</option>
+                </select>
+
+                <button type="button" onclick="saveDamage()">Zapisz uszkodzenie</button>
+                <button type="button" onclick="finishEntry()">ZAKOŃCZ WPROWADZANIE USZKODZEŃ</button>
+            </form>
+
+        </main>
+
+        <footer>
+            <p class="page-number">Strona 4</p>
+        </footer>
+    </div>
+
+    <script>
+    function toggleSizeInputs() {
+        const selectedElement = document.getElementById("damage-element").value;
+        const sizeInputs = document.getElementById("size-inputs");
+
+        if (["Słup-przód", "Słup-tył", "Trawers", "Horyzontal", "Diagonal"].includes(selectedElement)) {
+            sizeInputs.style.display = "block";
+        } else {
+            sizeInputs.style.display = "none";
+        }
+    }
+
+    function saveDamage() {
+        let damageData = {
+            location: document.getElementById("rack-location").value,
+            producer: document.getElementById("producer").value,
+            element: document.getElementById("damage-element").value,
+            sizeA: document.getElementById("size-a").value,
+            sizeB: document.getElementById("size-b").value,
+            risk: document.getElementById("risk-level").value,
+            description: document.getElementById("damage-description").value
+        };
+
+        let damageHistory = JSON.parse(localStorage.getItem("damageHistory")) || [];
+        let editIndex = localStorage.getItem("editDamageIndex");
+
+        if (editIndex !== null && editIndex !== undefined) {
+            // nadpisujemy istniejące uszkodzenie
+            damageHistory[editIndex] = damageData;
+            localStorage.removeItem("editDamageIndex");
+            localStorage.removeItem("editDamageData");
+        } else {
+            // dodajemy nowe uszkodzenie
+            damageHistory.push(damageData);
+        }
+
+        localStorage.setItem("damageHistory", JSON.stringify(damageHistory));
+
+        alert("Uszkodzenie zapisane!");
+
+        // wyczyść formularz, żeby wprowadzić kolejne uszkodzenie
+        document.getElementById("damage-form").reset();
+        document.getElementById("size-inputs").style.display = "none";
+    }
+
+    function finishEntry() {
+        // tu świadomie przechodzimy do listy uszkodzeń na stronie 5
+        window.location.href = "Strona_piąta.html";
+    }
+
+    function loadEditData() {
+        let editData = JSON.parse(localStorage.getItem("editDamageData"));
+        let editIndex = localStorage.getItem("editDamageIndex");
+
+        if (editData && editIndex !== null && editIndex !== undefined) {
+            document.getElementById("rack-location").value = editData.location || "";
+            document.getElementById("producer").value = editData.producer || "";
+            document.getElementById("damage-element").value = editData.element || "";
+            document.getElementById("size-a").value = editData.sizeA || "";
+            document.getElementById("size-b").value = editData.sizeB || "";
+            document.getElementById("damage-description").value = editData.description || "";
+            document.getElementById("risk-level").value = editData.risk || "";
+            toggleSizeInputs();
+        }
+    }
+
+    window.onload = function() {
+        loadEditData();
+    };
+</script>
+
+    <script src="drive_config.js"></script>
+    <script src="drive_sync.js"></script>
+
+</body>
+</html>

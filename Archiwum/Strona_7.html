@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archiwum raportów</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Formatowanie strony A4 */
+        body {
+            width: 210mm;
+            height: 297mm;
+            margin: 0 auto;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .main-page {
+            width: 190mm;
+            height: 277mm;
+            border: 1px solid #000;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 10mm;
+            position: relative;
+        }
+
+        header {
+            height: 25mm;
+            margin-bottom: 5mm;
+            padding: 5px 0;
+        }
+
+        #logo {
+            width: 76px;
+            height: 94px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 5mm;
+        }
+
+        footer {
+            height: 5mm;
+            position: absolute;
+            bottom: 2mm;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        /* Wyjustowany tekst w marginesach 1,5cm z lewej i 1,5cm z prawej */
+        .justified-text {
+            text-align: justify;
+            margin-left: 0cm;
+            margin-right: 0cm;
+            font-size: 16px;
+        }
+
+        /* Styl dla nowego przycisku "Usuń wybrany raport" – jeśli będzie potrzebny */
+        #delete-report-btn {
+            background-color: red;
+        }
+
+        #delete-report-btn:hover {
+            background-color: darkred;
+        }
+
+        /* Przy drukowaniu nie pokazujemy przycisku "Przejdź do zdjęć" */
+        @media print {
+            #go-to-photos-btn {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-page">
+        <header>
+            <div class="company-info">
+                <p><strong>Firma:</strong> BIELTEC Dominik Kasprzyk</p>
+                <p><strong>Adres:</strong> [Adres firmy]</p>
+                <p><strong>Telefon:</strong> [Numer telefonu]</p>
+            </div>
+
+            <div class="contact-info">
+                <p><strong>Strona www:</strong> [Adres strony internetowej]</p>
+                <p><strong>Nr konta bankowego:</strong> [Numer konta]</p>
+                <p><strong>NIP:</strong> [Numer NIP]</p>
+            </div>
+
+            <img src="images/logo.png" alt="Logo firmy" id="logo">
+        </header>
+
+        <main>
+            <h2>Archiwum zapisanych raportów</h2>
+
+            <!-- Lista raportów -->
+            <div id="reports-list">
+                <!-- Tutaj pojawią się zapisane raporty -->
+            </div>
+
+            <!-- NOWY przycisk: taki jak na stronie 5, prowadzi do strony ze zdjęciami -->
+            <button id="go-to-photos-btn" onclick="goToPhotos()">Przejdź do zdjęć</button>
+
+        </main>
+
+        <footer>
+            <p class="page-number">Strona 5</p>
+        </footer>
+    </div>
+
+    <script>
+        function loadArchivedReports() {
+            let reports = JSON.parse(localStorage.getItem("reportsArchive")) || [];
+            let archiveList = document.getElementById("reports-list");
+
+            archiveList.innerHTML = "";
+
+            if (reports.length === 0) {
+                archiveList.innerHTML = "<p>Brak zapisanych raportów.</p>";
+                return;
+            }
+
+            let table = `<table border="1">
+                        <tr>
+                            <th>Numer</th>
+                            <th>Lokalizacja przeglądu</th>
+                            <th>Podgląd Raportu</th>
+                            <th>Usuń raport</th>
+                        </tr>`;
+
+            reports.forEach((report, index) => {
+                let location = report.location || "Brak lokalizacji"; // Pobiera lokalizację z raportu
+                table += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${location}</td>
+                        <td><button onclick="viewReport(${index})">Podgląd Raportu</button></td>
+                        <td><button onclick="deleteReport(${index})">Usuń raport</button></td>
+                    </tr>`;
+            });
+
+            table += `</table>`;
+
+            archiveList.innerHTML = table;
+        }
+
+        function viewReport(index) {
+            localStorage.setItem("currentReport", index);
+            window.location.href = "Raport_Preview.html"; // Podgląd raportu
+        }
+
+        function deleteReport(index) {
+            let reports = JSON.parse(localStorage.getItem("reportsArchive")) || [];
+            reports.splice(index, 1); // Usuwa raport o podanym indeksie
+            localStorage.setItem("reportsArchive", JSON.stringify(reports)); // Zapisuje zaktualizowaną listę raportów
+            loadArchivedReports(); // Odświeża wyświetlanie raportów
+        }
+
+        // NOWA funkcja: przejście do strony ze zdjęciami (Strona_6.html)
+        function goToPhotos() {
+            window.location.href = "Strona_6.html";
+        }
+
+        window.onload = function() {
+            loadArchivedReports();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strona Tytułowa</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Formatowanie strony A4 */
+        body {
+            width: 210mm;
+            height: 297mm;
+            margin: 0 auto;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .main-page {
+            width: 190mm;
+            height: 277mm;
+            border: 1px solid #000;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 10mm;
+            position: relative;
+        }
+
+        header {
+            height: 25mm;
+            margin-bottom: 5mm;
+            padding: 5px 0mm;
+        }
+
+        #logo {
+            width: 76px;
+            height: 94px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 5mm;
+        }
+
+        footer {
+            height: 5mm;
+            position: absolute;
+            bottom: 2mm;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 130px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #rack-img {
+            margin-top: 50px;
+            max-width: 80%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-page">
+        <header>
+            <div class="company-info">
+                <p><strong>Firma:</strong> BIELTEC Dominik Kasprzyk</p>
+                <p><strong>Adres:</strong> [Adres firmy]</p>
+                <p><strong>Telefon:</strong> [Numer telefonu]</p>
+            </div>
+
+            <div class="contact-info">
+                <p><strong>Strona www:</strong> [Adres strony internetowej]</p>
+                <p><strong>Nr konta bankowego:</strong> [Numer konta]</p>
+                <p><strong>NIP:</strong> [Numer NIP]</p>
+            </div>
+
+            <img src="images/logo.png" alt="Logo firmy" id="logo">
+        </header>
+
+        <main>
+            <h1>Raport z rocznego przeglądu eksperckiego regałów paletowych zgodnie z normą PN-EN 15635:2010</h1>
+            <img src="images/Regal_title.jpg" alt="Regał" id="rack-img">
+            <button onclick="goToNextPage()">Przejdź do strony 2</button>
+        </main>
+
+        <footer>
+            <p class="page-number">Strona 1</p>
+        </footer>
+    </div>
+
+    <script>
+    function goToNextPage() {
+        saveReport();
+        window.location.href = "Strona_druga.html";
+    }
+
+    function saveReport() {
+        let allData = {
+            formData: JSON.parse(localStorage.getItem("formData")) || {},
+            damageHistory: JSON.parse(localStorage.getItem("damageHistory")) || [],
+            lastReportLocation: localStorage.getItem("lastReportLocation") || "Nieznana lokalizacja",
+            images: JSON.parse(localStorage.getItem("damagePhotos")) || []
+        };
+
+        let xhr = new XMLHttpRequest();
+        xhr.open("POST", "http://127.0.0.1:5000/save_report", true);
+        xhr.setRequestHeader("Content-Type", "application/json");
+
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                alert("Plik zapisany pomyślnie!");
+            } else {
+                alert("Błąd zapisu: " + xhr.status);
+            }
+        };
+
+        xhr.onerror = function () {
+            alert("Błąd połączenia z serwerem.");
+        };
+
+        xhr.send(JSON.stringify(allData));
+    }
+</script>
+
+
+</body>
+</html>

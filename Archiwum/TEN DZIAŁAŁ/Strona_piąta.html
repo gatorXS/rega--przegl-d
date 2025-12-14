@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Przegląd zapisanych uszkodzeń</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            width: 210mm;
+            height: 297mm;
+            margin: 0 auto;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .main-page {
+            width: 190mm;
+            height: 290mm;
+            border: 1px solid #000;
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 5mm;
+            position: relative;
+            left: 10mm; /* przesunięcie w lewo */
+        }
+
+        header {
+            height: 25mm;
+            margin-bottom: 5mm;
+            padding: 5px 0;
+        }
+
+        #logo {
+            width: 76px;
+            height: 94px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: -20mm;
+        }
+
+        footer {
+            height: 5mm;
+            position: absolute;
+            bottom: 2mm;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        table {
+            width: 90%; /* Zmniejszenie szerokości tabeli dla lepszego centrowania */
+            border-collapse: collapse;
+            margin: 0 auto; /* Centrowanie tabeli */
+        }
+
+        #damage-table-container {
+            display: flex;
+            justify-content: center; /* Centrowanie tabeli względem nagłówka */
+            align-items: center;
+            width: 100%;
+        }
+
+        table {
+            width: 80%; /* Zmniejszona szerokość dla lepszego wyśrodkowania */
+            border-collapse: collapse;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .risk-green {
+            background-color: green;
+            color: white;
+            font-weight: bold;
+        }
+
+        .risk-orange {
+            background-color: orange;
+            color: black;
+            font-weight: bold;
+        }
+
+        .risk-red {
+            background-color: red;
+            color: white;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 6px 12px;
+            font-size: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #go-back-btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        #go-back-btn:hover {
+            background-color: #45a049;
+        }
+
+        #finish-report-btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: red;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        #finish-report-btn:hover {
+            background-color: #e53935;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="main-page">
+        <header>
+            <div class="company-info">
+                <p><strong>Firma:</strong> BIELTEC Dominik Kasprzyk</p>
+                <p><strong>Adres:</strong> [Adres firmy]</p>
+                <p><strong>Telefon:</strong> [Numer telefonu]</p>
+            </div>
+
+            <div class="contact-info">
+                <p><strong>Strona www:</strong> [Adres strony internetowej]</p>
+                <p><strong>Nr konta bankowego:</strong> [Numer konta]</p>
+                <p><strong>NIP:</strong> [Numer NIP]</p>
+            </div>
+
+            <img src="images/logo.png" alt="Logo firmy" id="logo">
+        </header>
+
+        <main>
+            <h1>Zapisane uszkodzenia</h1>
+
+            <div id="damage-table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nr</th>
+                            <th>Producent</th>
+                            <th>Uszkodzony element</th>
+                            <th>Wartość A (mm)</th>
+                            <th>Wartość B (mm)</th>
+                            <th>Stopień ryzyka</th>
+                            <th>Zalecenia</th>
+                            <th>Opcje</th>
+                        </tr>
+                    </thead>
+                    <tbody id="damage-history"></tbody>
+                </table>
+            </div>
+
+            <!-- Nawigacja między stronami formularza -->
+            <div style="margin-top: 10px;">
+                <button id="prev-page-btn" onclick="previousPage()">⏮ Poprzednia</button>
+                <button id="next-page-btn" onclick="nextPage()">Następna ⏭</button>
+            </div>
+
+            <button id="go-back-btn" onclick="goToDamageIdentification()">Powrót do identyfikacji uszkodzeń</button>
+            <button id="finish-report-btn" onclick="finishReport()">ZAKOŃCZ RAPORT</button>
+        </main>
+
+        <footer>
+            <p class="page-number">Strona 5</p>
+        </footer>
+    </div>
+
+    <script>
+        /* ŁADOWANIE LISTY USZKODZEŃ – bez paginacji po rekordach */
+        function loadDamageHistory() {
+            let damageHistory = JSON.parse(localStorage.getItem("damageHistory")) || [];
+            const damageHistoryList = document.getElementById("damage-history");
+            damageHistoryList.innerHTML = "";
+
+            if (damageHistory.length === 0) {
+                damageHistoryList.innerHTML = "<tr><td colspan='8'>Brak zapisanych uszkodzeń.</td></tr>";
+            } else {
+                damageHistory.forEach((damage, index) => {
+                    const row = document.createElement("tr");
+                    let riskClass = "";
+                    let recommendation = "";
+
+                    if (damage.risk === "zielony") {
+                        recommendation = "OBSERWACJA";
+                        riskClass = "risk-green";
+                    } else if (damage.risk === "pomaranczowy") {
+                        recommendation = "WYMIANA";
+                        riskClass = "risk-orange";
+                    } else if (damage.risk === "czerwony") {
+                        recommendation = "WYKLUCZENIE";
+                        riskClass = "risk-red";
+                    }
+
+                    row.innerHTML = `
+                        <td>${index + 1}</td>
+                        <td>${damage.producer || ""}</td>
+                        <td>${damage.element || ""}</td>
+                        <td>${damage.sizeA || "-"}</td>
+                        <td>${damage.sizeB || "-"}</td>
+                        <td class="${riskClass}">${damage.risk || ""}</td>
+                        <td>${recommendation}</td>
+                        <td>
+                            <button onclick="editDamage(${index})">Edytuj</button>
+                            <button onclick="deleteDamage(${index})">Usuń</button>
+                        </td>
+                    `;
+                    damageHistoryList.appendChild(row);
+                });
+            }
+        }
+
+        function editDamage(index) {
+            let damageHistory = JSON.parse(localStorage.getItem("damageHistory")) || [];
+
+            if (index >= 0 && index < damageHistory.length) {
+                let damage = damageHistory[index];
+
+                // Zapisujemy dane do localStorage
+                localStorage.setItem("editDamageIndex", index);
+                localStorage.setItem("editDamageData", JSON.stringify(damage));
+
+                // Przekierowanie na stronę edycji
+                window.location.href = "Strona_czwarta.html";
+            }
+        }
+
+        function deleteDamage(index) {
+            let damageHistory = JSON.parse(localStorage.getItem("damageHistory")) || [];
+
+            if (index >= 0 && index < damageHistory.length) {
+                damageHistory.splice(index, 1); // Usuń element z tablicy
+                localStorage.setItem("damageHistory", JSON.stringify(damageHistory)); // Zapisz zmiany
+                loadDamageHistory(); // Przeładuj listę uszkodzeń
+            }
+        }
+
+        /* Nawigacja między stronami */
+        function previousPage() {
+            // Strona 4 – identyfikacja uszkodzeń
+            window.location.href = "Strona_czwarta.html";
+        }
+
+        function nextPage() {
+            // Strona 7 – archiwum raportów (taka była Twoja prośba)
+            window.location.href = "Strona_7.html";
+        }
+
+        function goToDamageIdentification() {
+            window.location.href = "Strona_czwarta.html";
+        }
+
+        window.onload = loadDamageHistory;
+    </script>
+
+    <script>
+    /* ZAPIS STRONY DO ARCHIWUM + przejście na Strona_7.html */
+    function finishReport() {
+        // Pobieranie danych z różnych stron
+        let reportData = {
+            date: new Date().toLocaleString(),
+            location: localStorage.getItem("lastReportLocation") || "Brak lokalizacji", // Lokalizacja przeglądu z Strona_trzecia.html
+            formData: JSON.parse(localStorage.getItem("formData")) || {},
+            damageHistory: JSON.parse(localStorage.getItem("damageHistory")) || [],
+            images: JSON.parse(localStorage.getItem("damagePhotos")) || []   // ✅ TU ZMIANA
+        };
+
+        // Pobranie dotychczasowych raportów z localStorage
+        let reports = JSON.parse(localStorage.getItem("reportsArchive")) || [];
+        
+        // Dodanie nowego raportu do tablicy
+        reports.push(reportData);
+
+        // Zapisanie zaktualizowanej listy raportów w localStorage
+        localStorage.setItem("reportsArchive", JSON.stringify(reports));
+
+        // Przekierowanie na Strona_7.html (archiwum raportów)
+        window.location.href = "Strona_7.html";
+    }
+</script>
+</body>
+</html>

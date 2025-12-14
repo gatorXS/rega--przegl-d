@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Przegląd regałów paletowych - Strona 2</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Formatowanie strony A4 */
+        body {
+            width: 210mm;
+            height: 297mm;
+            margin: 0 auto;
+            font-family: Arial, sans-serif;
+            font-size: 12px; /* >>> DODANE – pomniejszenie całego tekstu <<< */
+            text-align: center;
+        }
+
+        .main-page {
+            width: 190mm;
+            height: 290mm;
+            border: 1px solid #000;
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 5mm;
+            position: relative;
+            left: 10mm;
+        }
+
+        header {
+            height: 25mm;
+            margin-bottom: -20mm;
+            padding: 5px 0;
+        }
+
+        #logo {
+            width: 76px;
+            height: 94px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 5mm;
+        }
+
+        footer {
+            height: 5mm;
+            position: absolute;
+            bottom: 2mm;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        button {
+            padding: 8px 15px;
+            font-size: 12px;
+            background-color: #00A2E8;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #31BEF6;
+        }
+
+        .columns {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .column {
+            width: 60%;
+            margin-right: 10mm;
+        }
+
+        #rack-img {
+            width: 110%;
+            height: 130%;
+            border-radius: 2px;
+        }
+
+        #rack-text {
+            text-align: left;
+        }
+
+        #risk-classification {
+            text-align: justify;
+            margin-top: 60mm; /* było 10mm — teraz sekcja jest niżej - to jest tekst z klasyfikacją stopnia ryzyka */
+        }
+
+        .green-risk {
+            background-color: green;
+            color: white;
+            padding: 5px;
+        }
+
+        .orange-risk {
+            background-color: orange;
+            color: black;
+            padding: 5px;
+        }
+
+        .red-risk {
+            background-color: red;
+            color: white;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-page">
+        <header>
+            <div class="company-info">
+                <p><strong>Firma:</strong> BIELTEC Dominik Kasprzyk</p>
+                <p><strong>Adres:</strong> [Adres firmy]</p>
+                <p><strong>Telefon:</strong> [Numer telefonu]</p>
+            </div>
+
+            <div class="contact-info">
+                <p><strong>Strona www:</strong> [Adres strony internetowej]</p>
+                <p><strong>Nr konta bankowego:</strong> [Numer konta]</p>
+                <p><strong>NIP:</strong> [Numer NIP]</p>
+            </div>
+
+            <img src="images/logo.png" alt="Logo firmy" id="logo">
+        </header>
+
+        <main>
+            <div class="columns">
+                <div class="column">
+                    <img src="images/elementy_regału_rzedowego.png" id="rack-img" alt="Regał">
+                </div>
+
+                <div class="column" id="rack-text">
+                    <p>1 - Słup</p>
+                    <p>2 - Trawers</p>
+                    <p>3 - Zawleczka</p>
+                    <p>4 - Płyta wiórowa</p>
+                    <p>5 - Poprzeczka</p>
+                    <p>6 - Ogranicznik wysuwu palet</p>
+                    <p>1.1 – Sekcja regału (od czoła)</p>
+                    <p>P1 – Poziom składowania</p>
+                    <p>K1 – Kolumna regału</p>
+                </div>
+            </div>
+
+            <section id="risk-classification">
+                <h4>KLASYFIKACJA STOPNIA RYZYKA:</h4>
+
+                <p class="green-risk">STOPIEŃ ZIELONY – wymagający nadzoru</p>
+                <p>Poziom zielony określa granicę, która nie wymaga zmniejszenia nośności (obciążenia) regałów. Oznaczenie to wskazuje uszkodzenia niestwarzające – na tym etapie eksploatacji – zagrożenia. Elementy oznaczone stopniem zielonym dopuszcza się do dalszej pracy do czasu następnego przeglądu, zaleca się jednak ich wyraźną identyfikację, w celu specjalnej ponownej kontroli i oceny przy kolejnych przeglądach.</p>
+
+                <p class="orange-risk">STOPIEŃ POMARAŃCZOWY – uszkodzenia niebezpieczne wymagające interwencji w najbliższym możliwym terminie</p>
+                <p>Kategoria ta dotyczy uszkodzeń, w których wartości graniczne uszkodzeń są przekroczone o współczynnik mniejszy niż dwa i powinny powodować wymianę uszkodzonego elementu. Będzie to wyznaczać obszar, gdzie uszkodzenie jest wystarczająco poważne, aby uzasadnić działania naprawcze, jednak nie na tyle poważne, aby uzasadnione było natychmiastowe rozładowania regału. Po odciążeniu uszkodzonego elementu, nie należy go ponownie obciążać, dopóki nie zostaną przeprowadzone naprawy. Każdy regał zakwalifikowany do kategorii RYZYKO POMARAŃCZOWE powinien zostać oznaczony kategorią RYZYKO CZERWONE, jeśli uszkodzenia nie zostały naprawione w najkrótszym możliwym terminie od daty nadania im statusu RYZYKO POMARAŃCZOWE.</p>
+
+                <p class="red-risk">STOPIEŃ CZERWONY – bardzo poważne uszkodzenia wymagające natychmiastowego działania</p>
+                <p>Kategoria czerwona dotyczy uszkodzeń, w których wartości graniczne uszkodzeń zostały przekroczone co najmniej dwukrotnie. Uszkodzone obszary konstrukcji regału należy natychmiast odciążyć (rozładować) i wyłączyć z użytku do czasu przeprowadzenia napraw, z reguły polegających na wymianie uszkodzonych elementów.</p>
+            </section>
+
+            <button id="next-page-btn" onclick="goToDamageIdentification()">Następna strona</button>
+        </main>
+
+        <footer>
+            <p class="page-number">Strona 2</p>
+        </footer>
+    </div>
+
+    <script>
+        function goToDamageIdentification() {
+            window.location.href = "Strona_trzecia.html";
+        }
+    </script>
+
+    <script src="drive_config.js"></script>
+    <script src="drive_sync.js"></script>
+
+</body>
+</html>

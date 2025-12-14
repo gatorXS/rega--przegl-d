@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raport z przeglądu regałów paletowych</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Formatowanie strony A4 – spójne ze stroną tytułową */
+        body {
+            width: 210mm;
+            height: auto;
+            margin: 0 auto;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .main-page {
+            width: 190mm;
+            height: 277mm;
+            border: 1px solid #000;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 10mm;
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        header {
+            height: 25mm;
+            margin-bottom: 5mm;
+            padding: 5px 0mm;
+        }
+
+        #logo {
+            width: 76px;
+            height: 94px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 5mm;
+        }
+
+        footer {
+            height: 5mm;
+            position: absolute;
+            bottom: 2mm;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        main {
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .section {
+            margin-top: 10px;
+        }
+
+        .section h2 {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .section p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 2px 0;
+        }
+
+        /* Tabela uszkodzeń */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 5mm;
+            font-size: 12px;
+        }
+
+        th, td {
+            border: 1px solid #000;
+            padding: 4px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .risk-green {
+            background-color: green;
+            color: white;
+            font-weight: bold;
+        }
+
+        .risk-orange {
+            background-color: orange;
+            color: black;
+            font-weight: bold;
+        }
+
+        .risk-red {
+            background-color: red;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Galeria zdjęć – strona 6 */
+        #photo-gallery-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        #photo-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+            gap: 5px;
+        }
+
+        #photo-gallery img {
+            max-width: 60mm;
+            height: auto;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+
+        .photo-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 5px;
+        }
+
+        .photo-gallery img {
+            max-width: 45mm;
+            height: auto;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+
+        .justified-text {
+            text-align: justify;
+        }
+
+        /* Druk – każda .main-page = osobna kartka A4 */
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        @media print {
+            html, body {
+                width: 210mm;
+                height: 297mm;
+                margin: 0;
+                padding: 0;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .main-page {
+                width: 190mm;
+                height: 277mm;
+                margin: 0 auto;
+                page-break-after: always;
+                break-inside: avoid;
+                page-break-inside: avoid;
+                box-sizing: border-box;
+                overflow: hidden;
+            }
+
+            button {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STRONA 1: Tytuł + podstawowe dane -->
+    <div class="main-page">
+        <header>
+            <div class="company-info">
+                <p><strong>Firma:</strong> BIELTEC Dominik Kasprzyk</p>
+                <p><strong>Adres:</strong> [Adres firmy]</p>
+                <p><strong>Telefon:</strong> [Numer telefonu]</p>
+            </div>
+
+            <div class="contact-info">
+                <p><strong>Strona www:</strong> [Adres strony internetowej]</p>
+                <p><strong>Nr konta bankowego:</strong> [Numer konta]</p>
+                <p><strong>NIP:</strong> [Numer NIP]</p>
+            </div>
+
+            <img src="images/logo.png" alt="Logo firmy" id="logo">
+        </header>
+
+        <main>
+            <h1 style="text-align:center;">Raport z przeglądu regałów paletowych</h1>
+            <div class="section">
+                <p><strong>Data sporządzenia raportu:</strong> <span id="report-date"></span></p>
+                <p><strong>Lokalizacja przeglądu:</strong> <span id="report-location"></span></p>
+            </div>
+        </main>
+
+        <footer>
+            <p class="page-number">Strona 1</p>
+        </footer>
+    </div>
+
+    <!-- STRONA 2: Dane szczegółowe / dane z formularza -->
+    <div class="main-page">
+        <header>
+            <div class="company-info">
+                <p><strong>Firma:</strong> BIELTEC Dominik Kasprzyk</p>
+                <p><strong>Adres:</strong> [Adres firmy]</p>
+                <p><strong>Telefon:</strong> [Numer telefonu]</p>
+            </div>
+
+            <div class="contact-info">
+                <p><strong>Strona www:</strong> [Adres strony internetowej]</p>
+                <p><strong>Nr konta bankowego:</strong> [Numer konta]</p>
+                <p><strong>NIP:</strong> [Numer NIP]</p>
+            </div>
+
+            <img src="images/logo.png" alt="Logo firmy" id="logo">
+        </header>
+
+        <main>
+            <div class="section">
+                <h2>Dane formalne</h2>
+                <p><strong>Osoba zlecająca:</strong> <span id="client"></span></p>
+                <p><strong>Data wykonania przeglądu:</strong> <span id="inspection-date"></span></p>
+                <p><strong>Data następnego przeglądu:</strong> <span id="next-inspection-date"></span></p>
+                <p><strong>Numer oferty:</strong> <span id="offer-number"></span></p>
+                <p><strong>Osoba sporządzająca raport:</strong> <span id="inspector"></span></p>
+            </div>
+        </main>
+
+        <footer>
+            <p class="page-number">Strona 2</p>
+        </footer>
+    </div>
+
+    <!-- STRONA 3: Dane pojedynczego uszkodzenia (pierwszego) + opis -->
+    <div class="main-page">
+        <header>
+            <div class="company-info">
+                <p><strong>Firma:</strong> BIELTEC Dominik Kasprzyk</p>
+                <p><strong>Adres:</strong> [Adres firmy]</p>
+                <p><strong>Telefon:</strong> [Numer telefonu]</p>
+            </div>
+
+            <div class="contact-info">
+                <p><strong>Strona www:</strong> [Adres strony internetowej]</p>
+                <p><strong>Nr konta bankowego:</strong> [Numer konta]</p>
+                <p><strong>NIP:</strong> [Numer NIP]</p>
+            </div>
+
+            <img src="images/logo.png" alt="Logo firmy" id="logo">
+        </header>
+
+        <main>
+            <div class="section">
+                <h2>Przykładowe uszkodzenie</h2>
+                <p><strong>Producent:</strong> <span id="producer"></span></p>
+                <p><strong>Uszkodzony element:</strong> <span id="damage-element"></span></p>
+                <p><strong>Wartość A [mm]:</strong> <span id="size-a"></span></p>
+                <p><strong>Wartość B [mm]:</strong> <span id="size-b"></span></p>
+                <p><strong>Stopień ryzyka:</strong> <span id="risk"></span></p>
+            </div>
+
+            <div class="section justified-text">
+                <h2>Opis uszkodzenia</h2>
+                <p id="damage-description"></p>
+            </div>
+        </main>
+
+        <footer>
+            <p class="page-number">Strona 3</p>
+        </footer>
+    </div>
+
+    <!-- STRONA 4: Klasyfikacja ryzyka -->
+    <div class="main-page">
+        <header>
+            <div class="company-info">
+                <p><strong>Firma:</strong> BIELTEC Dominik Kasprzyk</p>
+                <p><strong>Adres:</strong> [Adres firmy]</p>
+                <p><strong>Telefon:</strong> [Numer telefonu]</p>
+            </div>
+
+            <div class="contact-info">
+                <p><strong>Strona www:</strong> [Adres strony internetowej]</p>
+                <p><strong>Nr konta bankowego:</strong> [Numer konta]</p>
+                <p><strong>NIP:</strong> [Numer NIP]</p>
+            </div>
+
+            <img src="images/logo.png" alt="Logo firmy" id="logo">
+        </header>
+
+        <main>
+            <div class="section justified-text">
+                <h2>Klasyfikacja stopnia ryzyka</h2>
+                <p id="risk-classification"></p>
+            </div>
+        </main>
+
+        <footer>
+            <p class="page-number">Strona 4</p>
+        </footer>
+    </div>
+
+    <!-- STRONA 5: Tabela wszystkich uszkodzeń -->
+    <div class="main-page">
+        <header>
+            <div class="company-info">
+                <p><strong>Firma:</strong> BIELTEC Dominik Kasprzyk</p>
+                <p><strong>Adres:</strong> [Adres firmy]</p>
+                <p><strong>Telefon:</strong> [Numer telefonu]</p>
+            </div>
+
+            <div class="contact-info">
+                <p><strong>Strona www:</strong> [Adres strony internetowej]</p>
+                <p><strong>Nr konta bankowego:</strong> [Numer konta]</p>
+                <p><strong>NIP:</strong> [Numer NIP]</p>
+            </div>
+
+            <img src="images/logo.png" alt="Logo firmy" id="logo">
+        </header>
+
+        <main>
+            <div class="section">
+                <h2>Zestawienie uszkodzeń</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nr</th>
+                            <th>Producent</th>
+                            <th>Uszkodzony element</th>
+                            <th>Wartość A (mm)</th>
+                            <th>Wartość B (mm)</th>
+                            <th>Stopień ryzyka</th>
+                            <th>Zalecenia</th>
+                        </tr>
+                    </thead>
+                    <tbody id="damage-history">
+                        <!-- Wypełniane dynamicznie -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <footer>
+            <p class="page-number">Strona 5</p>
+        </footer>
+    </div>
+
+    <!-- STRONA 6: Zdjęcia -->
+    <div class="main-page">
+        <header>
+            <div class="company-info">
+                <p><strong>Firma:</strong> BIELTEC Dominik Kasprzyk</p>
+                <p><strong>Adres:</strong> [Adres firmy]</p>
+                <p><strong>Telefon:</strong> [Numer telefonu]</p>
+            </div>
+
+            <div class="contact-info">
+                <p><strong>Strona www:</strong> [Adres strony internetowej]</p>
+                <p><strong>Nr konta bankowego:</strong> [Numer konta]</p>
+                <p><strong>NIP:</strong> [Numer NIP]</p>
+            </div>
+
+            <img src="images/logo.png" alt="Logo firmy" id="logo">
+        </header>
+
+        <main>
+            <div class="section">
+                <h2>Przykładowe fotografie</h2>
+                <div class="photo-gallery">
+                    <img src="Zdjęcia_z_przeglądu/photo1.jpg" alt="Zdjęcie 1">
+                    <img src="Zdjęcia_z_przeglądu/photo2.jpg" alt="Zdjęcie 2">
+                    <img src="Zdjęcia_z_przeglądu/photo3.jpg" alt="Zdjęcie 3">
+                    <img src="Zdjęcia_z_przeglądu/photo4.jpg" alt="Zdjęcie 4">
+                    <img src="Zdjęcia_z_przeglądu/photo5.jpg" alt="Zdjęcie 5">
+                    <img src="Zdjęcia_z_przeglądu/photo6.jpg" alt="Zdjęcie 6">
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Zdjęcia uszkodzeń z inspekcji</h2>
+                <div id="photo-gallery-container">
+                    <div id="photo-gallery"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p class="page-number">Strona 6</p>
+        </footer>
+    </div>
+
+    <script>
+        function loadReport() {
+            const reports = JSON.parse(localStorage.getItem("reportsArchive")) || [];
+            const currentIndex = parseInt(localStorage.getItem("currentReport"), 10);
+
+            if (!reports.length || isNaN(currentIndex) || !reports[currentIndex]) {
+                console.error("Brak danych raportu do podglądu.");
+                return;
+            }
+
+            const reportData = reports[currentIndex];
+
+            // Dane ogólne
+            document.getElementById("report-date").innerText = reportData.date || "";
+            document.getElementById("report-location").innerText = reportData.location || "";
+
+            // Dane formularza z Strona_trzecia.html
+            const formData = reportData.formData || {};
+            document.getElementById("client").innerText = formData.client || "";
+            document.getElementById("inspection-date").innerText = formData.inspectionDate || "";
+            document.getElementById("next-inspection-date").innerText = formData.nextInspectionDate || "";
+            document.getElementById("offer-number").innerText = formData.offerNumber || "";
+            document.getElementById("inspector").innerText = formData.inspector || "";
+
+            // Uszkodzenia – pierwszy rekord na stronę 3
+            const damageHistory = reportData.damageHistory || [];
+
+            if (damageHistory.length > 0) {
+                const first = damageHistory[0];
+                document.getElementById("producer").innerText = first.producer || "";
+                document.getElementById("damage-element").innerText = first.element || "";
+                document.getElementById("size-a").innerText = first.sizeA || "-";
+                document.getElementById("size-b").innerText = first.sizeB || "-";
+                document.getElementById("risk").innerText = first.risk || "";
+                document.getElementById("damage-description").innerText = first.description || "";
+            }
+
+            // Klasyfikacja ryzyka – przykładowo na podstawie pierwszego uszkodzenia
+            let riskText = "";
+            if (damageHistory.length > 0) {
+                const r = damageHistory[0].risk;
+                if (r === "zielony") {
+                    riskText = "STOPIEŃ ZIELONY – wymagający nadzoru.";
+                } else if (r === "pomaranczowy") {
+                    riskText = "STOPIEŃ POMARAŃCZOWY – uszkodzenia niebezpieczne wymagające interwencji w najbliższym możliwym terminie.";
+                } else if (r === "czerwony") {
+                    riskText = "STOPIEŃ CZERWONY – bardzo poważne uszkodzenia wymagające natychmiastowego działania.";
+                }
+            }
+            document.getElementById("risk-classification").innerText = riskText;
+
+            // Zestawienie wszystkich uszkodzeń (tabela na stronie 5)
+            const damageTableBody = document.getElementById("damage-history");
+            damageTableBody.innerHTML = "";
+            damageHistory.forEach((damage, index) => {
+                let riskClass = "";
+                let recommendation = "";
+
+                if (damage.risk === "zielony") {
+                    recommendation = "OBSERWACJA";
+                    riskClass = "risk-green";
+                } else if (damage.risk === "pomaranczowy") {
+                    recommendation = "WYMIANA";
+                    riskClass = "risk-orange";
+                } else if (damage.risk === "czerwony") {
+                    recommendation = "WYKLUCZENIE";
+                    riskClass = "risk-red";
+                }
+
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${damage.producer || ""}</td>
+                    <td>${damage.element || ""}</td>
+                    <td>${damage.sizeA || "-"}</td>
+                    <td>${damage.sizeB || "-"}</td>
+                    <td class="${riskClass}">${damage.risk || ""}</td>
+                    <td>${recommendation}</td>
+                `;
+                damageTableBody.appendChild(row);
+            });
+
+            // Zdjęcia (strona 6)
+            const photoGallery = document.getElementById("photo-gallery");
+            if (photoGallery) {
+                photoGallery.innerHTML = "";
+
+                // Najpierw zdjęcia zapisane w raporcie,
+                // jeśli ich nie ma – fallback do localStorage.damagePhotos
+                const imagesFromReport = Array.isArray(reportData.images) ? reportData.images : [];
+                const fallbackPhotos = JSON.parse(localStorage.getItem("damagePhotos")) || [];
+                const images = imagesFromReport.length > 0 ? imagesFromReport : fallbackPhotos;
+
+                images.forEach(photo => {
+                    const img = document.createElement("img");
+                    img.src = photo; // np. "Zdjęcia_z_przeglądu/xyz.jpg" albo dataURL
+                    img.alt = "Zdjęcie uszkodzenia";
+                    photoGallery.appendChild(img);
+                });
+            }
+        }
+
+        window.onload = loadReport;
+    </script>
+
+    <script src="drive_config.js"></script>
+    <script src="drive_sync.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,202 @@
+/* Formatowanie strony do A4 */
+body {
+    width: 210mm;
+    height: 297mm;
+    margin: auto;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background: white;
+    color: #333;
+}
+
+/* Nagłówek */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5mm;
+    border-bottom: 2px solid #ddd;
+}
+
+/* Logo w nagłówku */
+#logo {
+    width: 111px;
+    height: 134px;
+}
+
+/* Kontenery nagłówka */
+.company-info, .contact-info {
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Główna treść */
+main {
+    padding: 20mm 15mm; /* padding: 20mm 15mm*/
+}
+
+/* Stopka */
+footer {
+    position: fixed;
+    bottom: 10mm;
+    width: 100%;
+    text-align: center;
+    font-size: 10px;
+    color: #777;
+    padding-top: 10px;
+    border-top: 1px solid #ddd;
+}
+
+/* Logo w stopce */
+#footer-logo {
+    width: 111px;
+    height: 134px;
+    display: block;
+    margin: 0 auto 5px;
+}
+
+/* Numer strony */
+footer .page-number {
+    font-size: 12px;
+    color: #333;
+    margin-top: 5px;
+}
+
+/* Stylizacja formularza */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Przycisk */
+button {
+    padding: 12px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    display: block;
+    width: 100%;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+/* Stylizacja listy uszkodzeń */
+#damage-history {
+    list-style: none;
+    padding: 0;
+}
+
+#damage-history li {
+    background: #f8f8f8;
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+/* Ukrywanie przycisków na wydruku */
+@media print {
+    .next-page, button {
+        display: none;
+    }
+/* Stylizacja stopnia ryzyka */
+.green-option {
+    background-color: green;
+    color: white;
+    font-weight: bold;
+}
+
+.orange-option {
+    background-color: orange;
+    color: black;
+    font-weight: bold;
+}
+
+.red-option {
+    background-color: red;
+    color: white;
+    font-weight: bold;
+}
+
+/* Stylizacja tekstu stopnia ryzyka */
+#risk-info {
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 5px;
+
+}
+
+/* ----------------------------------------- */
+/*   SZTYWNY TRYB DRUKU — KAŻDA STRONA A4    */
+/* ----------------------------------------- */
+
+@page {
+    size: A4 portrait;
+    margin: 0;
+}
+
+@media print {
+
+    html, body {
+        width: 210mm;
+        height: 297mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .main-page {
+        width: 190mm !important;
+        height: 277mm !important;
+        border: 1px solid #000 !important;
+        border-radius: 15px;
+
+        /* WYŚRODKOWANIE STRONY */
+        margin: 0 auto !important;
+
+        /* STAŁY GÓRNY MARGINES WEWNĘTRZNY */
+        padding-top: 10mm !important;
+        padding-bottom: 5mm !important;
+        padding-left: 10mm !important;
+        padding-right: 10mm !important;
+
+        /* BLOKADA ROZJEŻDŻANIA */
+        page-break-after: always !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+
+        box-sizing: border-box;
+        overflow: hidden !important;
+    }
+
+    footer {
+        position: absolute !important;
+        bottom: 5mm !important;
+        width: 100%;
+        background: white;
+    }
+
+    button {
+        display: none !important;
+    }
+}

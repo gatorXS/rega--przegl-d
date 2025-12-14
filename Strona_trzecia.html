@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Przegląd regałów paletowych</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Formatowanie strony A4 */
+        body {
+            width: 210mm;
+            height: 297mm;
+            margin: 0 auto;
+            font-family: Arial, sans-serif;
+            text-align: center; /* centruje tekst nagłówka*/
+        }
+
+        .main-page {
+            width: 190mm;
+            height: 277mm;
+            border: 1px solid #000;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 10mm;
+            position: relative;
+        }
+
+        header {
+            height: 25mm;
+            margin-bottom: -10mm; /* było 5mm*/
+            padding: 5px 0;
+        }
+
+        #logo {
+            width: 76px;
+            height: 94px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 5mm;
+        }
+
+        footer {
+            height: 5mm;
+            position: absolute;
+            bottom: 2mm;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 100px; /* 20px*/
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #rack-img {
+            margin-top: 20px;
+            max-width: 80%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Wyjustowany tekst w marginesach 1,5cm z lewej i 1,5cm z prawej */
+        .justified-text {
+            text-align: justify;
+            margin-left: 0cm; /* było 1.5cm*/
+            margin-right: 0cm; /* było 1.5cm*/
+            font-size: 16px; /* Ustawiłem czcionkę na 14px */
+        }
+
+        #suggestions {
+            border: 1px solid #ccc;
+            max-height: 150px;
+            overflow-y: auto;
+            display: none;
+            position: absolute;
+            width: 100%;
+            z-index: 1;
+            background-color: white;
+        }
+
+        #suggestions div {
+            padding: 5px;
+            cursor: pointer;
+        }
+
+        #suggestions div:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-page">
+        <header>
+            <div class="company-info">
+                <p><strong>Firma:</strong> BIELTEC Dominik Kasprzyk</p>
+                <p><strong>Adres:</strong> [Adres firmy]</p>
+                <p><strong>Telefon:</strong> [Numer telefonu]</p>
+            </div>
+
+            <div class="contact-info">
+                <p><strong>Strona www:</strong> [Adres strony internetowej]</p>
+                <p><strong>Nr konta bankowego:</strong> [Numer konta]</p>
+                <p><strong>NIP:</strong> [Numer NIP]</p>
+            </div>
+
+            <img src="images/logo.png" alt="Logo firmy" id="logo">
+        </header>
+
+        <main>
+            <div class="justified-text">
+                <p>Niniejszy dokument stanowi potwierdzenie wykonania przeglądu eksperckiego i okresowej kontroli stanu technicznego instalacji regałowej zgodnie z normą PN-EN 15635:2010.</p>
+                <p>W wyniku w/w czynności stwierdzono uszkodzenia wpływające na bezpieczeństwo użytkowania przedmiotowej instalacji. Raport zawiera wykaz nieprawidłowości, oraz zalecenia dotyczące dalszego postępowania.</p>
+                <p>Raport stanowi potwierdzenie wykonania i odbioru usługi bez zastrzeżeń oraz stanowi podstawę do wystawienia faktury, przyjmując dla celów podatkowych datę wysyłki niniejszego raportu pocztą elektroniczną za datę odbioru usługi.</p>
+            </div>
+
+            <section id="form-section">
+                <h2>Dane formalne</h2>
+                <form id="inspection-form">
+                    <label for="location">Lokalizacja przeglądu:</label>
+                    <input type="text" id="location" name="location" oninput="filterCompanies()" autocomplete="off" required>
+                    <div id="suggestions"></div>
+
+                    <label for="client">Osoba zlecająca:</label>
+                    <input type="text" id="client" name="client" required>
+
+                    <label for="inspection-date">Data wykonania przeglądu:</label>
+                    <input type="date" id="inspection-date" name="inspection-date" required>
+
+                    <label for="next-inspection-date">Data wykonania następnego przeglądu:</label>
+                    <input type="date" id="next-inspection-date" name="next-inspection-date" readonly>
+
+                    <label for="offer-number">Numer oferty:</label>
+                    <input type="text" id="offer-number" name="offer-number" required>
+
+                    <label for="inspector">Kto sporządził raport:</label>
+                    <input type="text" id="inspector" name="inspector" placeholder="Imię, Nazwisko, Tel, E-mail" required>
+                </form>
+                <button id="next-page-btn" class="next-page" onclick="goToNextPage()">Wprowadź powyższe dane i utwórz raport</button>
+            </section>
+        </main>
+
+        <footer>
+            <p class="page-number">Strona 2</p>
+        </footer>
+    </div>
+
+    <script>
+        const companies = {
+            'SYNTAJ S.A. 30 – 150 Kraków ul. Armii Krajowej 19': 'Michał Ryguła',
+            'SL POLAND Sp. z o.o. 44 – 240 Żory ul. Przemysłowa 10': 'Kamil Matuszewski',
+            'SHILOH Sp. z o.o. 43 – 300 Bielsko - Biała ul. Wyzwolenia 84': 'Robert Rajba',
+            'FIBERLINE Building Profiles Polska Sp. z o.o. 72 – 100 Łozienica ul. Prosta 34': 'Krzysztof Bałoniak',
+         /*'Marek i Spółka': 'Katarzyna Zielińska',
+            'ABB Polska': 'Andrzej Wojciechowski',
+            'Cargill Polska': 'Michał Lis',
+            'SIRIO': 'Krystyna Grom',
+            'MARELLI': 'Piotr Winkler',
+            'SIMOLDES': 'Łukasz Szymański',
+            'NBP': 'Jacek Tylman'   */
+        };
+
+        function filterCompanies() {
+            const input = document.getElementById('location').value.toLowerCase();
+            const suggestionsDiv = document.getElementById('suggestions');
+            suggestionsDiv.innerHTML = ''; // Clear previous suggestions
+
+            if (input.length > 0) {
+                const filtered = Object.keys(companies).filter(company => company.toLowerCase().startsWith(input));
+                filtered.forEach(company => {
+                    const div = document.createElement('div');
+                    div.textContent = company;
+                    div.style.padding = '5px';
+                    div.style.cursor = 'pointer';
+                    div.onclick = function() {
+                        document.getElementById('location').value = company;
+                        document.getElementById('client').value = companies[company]; // Set person in "Osoba zlecająca"
+                        suggestionsDiv.innerHTML = ''; // Clear suggestions after selection
+                        suggestionsDiv.style.display = 'none'; // Hide suggestions after selection
+                    };
+                    suggestionsDiv.appendChild(div);
+                });
+                suggestionsDiv.style.display = filtered.length ? 'block' : 'none';
+            } else {
+                suggestionsDiv.style.display = 'none';
+            }
+        }
+
+        // Funkcja zapisująca dane formularza w localStorage
+        function saveFormData() {
+    const formData = {
+        location: document.getElementById('location').value,
+        client: document.getElementById('client').value,
+        inspectionDate: document.getElementById('inspection-date').value,
+        nextInspectionDate: document.getElementById('next-inspection-date').value,
+        offerNumber: document.getElementById('offer-number').value,
+        inspector: document.getElementById('inspector').value,
+    };
+
+    localStorage.setItem('formData', JSON.stringify(formData));
+
+    // DODANE
+    localStorage.setItem("lastReportLocation", formData.location);
+}
+
+        // Funkcja wczytująca dane formularza z localStorage
+        function loadFormData() {
+            const formData = JSON.parse(localStorage.getItem('formData'));
+            if (formData) {
+                document.getElementById('location').value = formData.location;
+                document.getElementById('client').value = formData.client;
+                document.getElementById('inspection-date').value = formData.inspectionDate;
+                document.getElementById('next-inspection-date').value = formData.nextInspectionDate;
+                document.getElementById('offer-number').value = formData.offerNumber;
+                document.getElementById('inspector').value = formData.inspector;
+            }
+        }
+
+        // Obliczanie daty następnego przeglądu
+        document.getElementById('inspection-date').addEventListener('change', function() {
+            let inspectionDate = new Date(this.value);  // Pobieramy datę z pola "Data wykonania przeglądu"
+            inspectionDate.setFullYear(inspectionDate.getFullYear() + 1);  // Dodajemy 365 dni (1 rok)
+            
+            // Formatowanie daty na format YYYY-MM-DD
+            let nextInspectionDate = inspectionDate.toISOString().split('T')[0];
+            
+            // Ustawienie obliczonej daty w polu "Data wykonania następnego przeglądu"
+            document.getElementById('next-inspection-date').value = nextInspectionDate;
+        });
+
+        // Funkcja, która ustawia aktualną datę w polu "Data wykonania przeglądu"
+        function setCurrentDate() {
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            const currentDate = `${year}-${month}-${day}`;
+            
+            document.getElementById("inspection-date").value = currentDate;
+
+            // Ustawiamy automatycznie datę w "Data wykonania następnego przeglądu"
+            let nextInspectionDate = new Date(today);
+            nextInspectionDate.setFullYear(nextInspectionDate.getFullYear() + 1); // Dodajemy 1 rok
+
+            const nextYear = nextInspectionDate.getFullYear();
+            const nextMonth = String(nextInspectionDate.getMonth() + 1).padStart(2, '0');
+            const nextDay = String(nextInspectionDate.getDate()).padStart(2, '0');
+            const nextDate = `${nextYear}-${nextMonth}-${nextDay}`;
+            
+            document.getElementById("next-inspection-date").value = nextDate;
+        }
+
+        // Ustawienie aktualnej daty przy ładowaniu strony
+        window.onload = function() {
+            setCurrentDate();
+            loadFormData(); // Ładujemy dane formularza z localStorage
+        };
+
+        // Funkcja przechodząca na następną stronę
+        function goToNextPage() {
+            saveFormData(); // Zapisujemy dane przed przejściem na następną stronę
+            window.location.href = "Strona_czwarta.html";  // Zmieniony link
+        }
+    </script>
+
+    <script src="drive_config.js"></script>
+    <script src="drive_sync.js"></script>
+
+</body>
+</html>
