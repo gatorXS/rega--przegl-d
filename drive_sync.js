@@ -30,7 +30,7 @@ function setQueue(q) {
 }
 
 async function postJson(url, payload) {
-  const res = await fetch(url, {
+  const res = await fetch(APPS_SCRIPT_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
